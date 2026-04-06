@@ -1,0 +1,12 @@
+.git
+.gitignore
+log/*
+tmp/*
+!tmp/.keep
+!log/.keep
+node_modules
+.env.local
+coverage
+.rspec_status
+.DS_Store
+**/.DS_Store

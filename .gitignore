@@ -1,0 +1,12 @@
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/coverage
+.env
+.env.local
+.rspec_status
+*.swp
+*.swo
+*~
+.DS_Store
