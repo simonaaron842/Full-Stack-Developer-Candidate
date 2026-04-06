@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e
+
+if [ -f tmp/pids/server.pid ]; then
+  rm tmp/pids/server.pid
+fi
+
+# Determine which database to prepare based on RAILS_ENV
+prepare_database() {
+  echo "Running database setup (RAILS_ENV=${RAILS_ENV:-development})..."
+  for i in $(seq 1 30); do
+    bundle exec rails db:prepare 2>&1 && break
+    echo "Database not ready, retrying in 3s... (attempt $i/30)"
+    sleep 3
+  done
+  echo "Database ready."
+}
+
+# Prepare database for web, sidekiq, ingest, and test containers
+case "$1 $2 $3" in
+  "bundle exec puma"|"bundle exec sidekiq"|"bundle exec rails"|"bundle exec rspec")
+    prepare_database
+    ;;
+esac
+
+exec "$@"

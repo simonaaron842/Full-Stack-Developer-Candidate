@@ -1,0 +1,20 @@
+:concurrency: 5
+:queues:
+  - [critical, 3]
+  - [default, 2]
+  - [enrichment, 2]
+  - [storage, 1]
+  - [low, 1]
+
+:scheduler:
+  :schedule:
+    ingest_github_events:
+      cron: "*/2 * * * *"
+      class: IngestEventsJob
+      queue: critical
+      description: "Poll GitHub public events API for new PushEvents"
+    cleanup_stale_data:
+      cron: "0 */6 * * *"
+      class: CleanupStaleDataJob
+      queue: low
+      description: "Prune raw event payloads older than retention window"
