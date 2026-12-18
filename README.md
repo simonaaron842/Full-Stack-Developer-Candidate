@@ -17,6 +17,7 @@ Sidekiq Scheduler → GitHub Public API → PostgreSQL
 ---
 
 ## Quick Start
+//Getting ready for it
 
 ### Prerequisites
 
